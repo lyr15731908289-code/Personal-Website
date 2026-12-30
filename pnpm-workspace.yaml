@@ -1,0 +1,9 @@
+packages:
+  - .
+allowBuilds:
+  '@vgpu/adapter-node': true
+  esbuild: false
+  webgpu: true
+supportedArchitectures:
+  os: [darwin]
+  cpu: [x64]
