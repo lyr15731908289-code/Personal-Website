@@ -17,6 +17,7 @@ export default function ConcaveCarousel({ items, className = '', startIndex, spe
   const draggingRef = useRef(false);
   const hoveringRef = useRef(false);
   const [dragging, setDragging] = useState(false);
+  const [enteredItems, setEnteredItems] = useState({});
 
   useEffect(() => {
     const resize = () => setViewportWidth(window.innerWidth);
@@ -42,8 +43,11 @@ export default function ConcaveCarousel({ items, className = '', startIndex, spe
     return () => window.cancelAnimationFrame(frame);
   }, [speed]);
 
+  const panelWidth = viewportWidth <= 760
+    ? Math.max(48, Math.min(76, viewportWidth * 0.14))
+    : Math.max(118, Math.min(156, viewportWidth * 0.102));
   const radius = viewportWidth <= 760 ? Math.max(140, viewportWidth * 0.53) : 440;
-  const angleStep = viewportWidth <= 760 ? 14 : 20.5;
+  const angleStep = (2 * Math.asin((panelWidth + 10) / (2 * radius)) * 180) / Math.PI;
 
   const handlePointerDown = (event) => {
     if (event.button !== 0) return;
@@ -101,16 +105,20 @@ export default function ConcaveCarousel({ items, className = '', startIndex, spe
           const relative = wrapDistance(index - offset, count);
           const angle = relative * angleStep;
           const edgeFade = Math.abs(relative) / Math.max(1, count / 2);
+          const entryDistance = Math.abs(wrapDistance(index - initialIndex, count));
           return (
             <article
-              className="concave-panel"
+              className={`concave-panel${enteredItems[index] ? ' is-entered' : ''}`}
               key={`${item.src}-${index}`}
               style={{
+                '--panel-width': `${panelWidth}px`,
                 '--panel-angle': `${angle}deg`,
                 '--panel-opacity': 1 - edgeFade * 0.14,
                 '--panel-layer': Math.round(100 - edgeFade * 20),
+                '--entry-delay': `${entryDistance * 0.09}s`,
               }}
               aria-label={item.alt}
+              onAnimationEnd={() => setEnteredItems((previous) => previous[index] ? previous : { ...previous, [index]: true })}
             >
               <img src={item.src} alt={item.alt} draggable="false" />
             </article>

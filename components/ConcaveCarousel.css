@@ -29,7 +29,7 @@
   position: absolute;
   left: 50%;
   top: 49%;
-  width: clamp(118px, 10.2vw, 156px);
+  width: var(--panel-width);
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border: 1px solid #d084ffc4;
@@ -41,8 +41,21 @@
   transform: translate(-50%, -50%) rotateY(var(--panel-angle, 0deg)) translateZ(var(--wall-radius, 440px));
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  transition: opacity .25s ease, filter .25s ease, box-shadow .3s ease;
+  animation: concave-spread .9s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation-delay: var(--entry-delay, 0s);
+  transition: opacity .25s ease, filter .25s ease, box-shadow .3s ease, transform .36s cubic-bezier(.2, .8, .2, 1);
   will-change: transform;
+}
+.concave-panel.is-entered { animation: none; }
+@keyframes concave-spread {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 24px)) rotateY(var(--panel-angle, 0deg)) translateZ(calc(var(--wall-radius, 440px) - 160px)) scale(.76);
+  }
+  to {
+    opacity: var(--panel-opacity, 1);
+    transform: translate(-50%, -50%) rotateY(var(--panel-angle, 0deg)) translateZ(var(--wall-radius, 440px)) scale(1);
+  }
 }
 .concave-panel img {
   display: block;
@@ -57,7 +70,7 @@
   opacity: 1;
   filter: brightness(1.06);
   box-shadow: 0 30px 70px #000e, 0 0 38px #ae42ff85;
-  transform: translate(-50%, -50%) rotateY(0deg) translateZ(calc(var(--wall-radius, 440px) + 30px));
+  transform: translate(-50%, calc(-50% - 10px)) rotateY(0deg) translateZ(calc(var(--wall-radius, 440px) + 30px)) scale(1.06);
 }
 @media (max-width: 760px) {
   .concave-carousel {
@@ -67,11 +80,11 @@
     perspective-origin: 50% 52%;
   }
   .concave-panel {
-    width: clamp(48px, 14vw, 76px);
+    width: var(--panel-width);
     top: 50%;
     border-radius: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concave-panel { transition: none; }
+  .concave-panel { animation-duration: .01ms; transition: none; }
 }
