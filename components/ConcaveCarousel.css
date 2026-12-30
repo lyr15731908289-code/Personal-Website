@@ -1,0 +1,77 @@
+.concave-carousel {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 0;
+  width: min(1320px, 98vw);
+  height: clamp(320px, 31vw, 430px);
+  overflow: visible;
+  transform: translateX(-50%);
+  perspective: 1320px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.concave-carousel:focus-visible {
+  outline: 1px solid #c45dff7a;
+  outline-offset: -4px;
+  border-radius: 20px;
+}
+.concave-carousel.is-dragging { cursor: grabbing; }
+.concave-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.concave-panel {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: clamp(118px, 10.2vw, 156px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid #d084ffc4;
+  border-radius: 18px;
+  background: #10091b;
+  box-shadow: 0 22px 55px #000b, 0 0 24px #9a42ff35;
+  opacity: var(--panel-opacity, 1);
+  z-index: var(--panel-layer, 1);
+  transform: translate(-50%, -50%) rotateY(var(--panel-angle, 0deg)) translateZ(var(--wall-radius, 440px));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: opacity .25s ease, filter .25s ease, box-shadow .3s ease;
+  will-change: transform;
+}
+.concave-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  pointer-events: none;
+}
+.concave-panel:hover {
+  z-index: 120;
+  opacity: 1;
+  filter: brightness(1.06);
+  box-shadow: 0 30px 70px #000e, 0 0 38px #ae42ff85;
+  transform: translate(-50%, -50%) rotateY(0deg) translateZ(calc(var(--wall-radius, 440px) + 30px));
+}
+@media (max-width: 760px) {
+  .concave-carousel {
+    width: 100vw;
+    height: 235px;
+    perspective: 820px;
+    perspective-origin: 50% 52%;
+  }
+  .concave-panel {
+    width: clamp(48px, 14vw, 76px);
+    top: 50%;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concave-panel { transition: none; }
+}
